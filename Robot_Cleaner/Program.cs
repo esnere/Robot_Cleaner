@@ -132,5 +132,17 @@ namespace CleanerApplication
                 throw new InvalidOperationException("No strategy set for Robot.");
             strategy.Clean(this, map);
         }
+
+        public void MoveTo(int newX, int newY, Map map)
+        {
+            x = newX;
+            y = newY;
+
+            if (map.HasDirt(x, y))
+                map.CleanCell(x, y);
+
+            map.Display(x, y);
+            System.Threading.Thread.Sleep(100);
+        }
     }
 }
