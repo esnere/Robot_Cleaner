@@ -44,6 +44,7 @@ namespace CleanerApplication
             }
         }
     }
+
     public class Map
     {
         private char[,] grid;
@@ -63,6 +64,11 @@ namespace CleanerApplication
 
         public int Width => width;
         public int Height => height;
-    }
 
+        public void AddObstacle(int x, int y)
+        {
+            if (IsInside(x, y))
+                grid[y, x] = '#';
+        }
+    }
 }
