@@ -85,5 +85,26 @@ namespace CleanerApplication
 
         public bool HasDirt(int x, int y) => IsInside(x, y) && grid[y, x] == 'D';
         public bool IsObstacle(int x, int y) => !IsInside(x, y) || grid[y, x] == '#';
+
+        public void Display(int robotX, int robotY)
+        {
+            Console.Clear();
+            Console.WriteLine("Vacuum cleaner robot simulation");
+            Console.WriteLine("Legends: #=Obstacles, D=Dirt, .=Empty, R=Robot, C=Cleaned");
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    if (x == robotX && y == robotY)
+                        Console.Write("R");
+                    else
+                        Console.Write(grid[y, x]);
+                }
+                Console.WriteLine();
+            }
+        }
+
+        private bool IsInside(int x, int y) => x >= 0 && x < width && y >= 0 && y < height;
     }
 }
