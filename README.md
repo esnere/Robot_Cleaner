@@ -1,35 +1,40 @@
-# Robot_Cleaner
+# Robot Cleaner
 
-A simple C# console program that simulates a vacuum cleaner robot moving on a grid map.  
-The robot can use two strategies:
-- **S-Pattern Strategy**: moves row by row across the map
-- **Random Path Strategy**: moves randomly until all dirt is cleaned
+A simple C# console application simulating a vacuum cleaner robot navigating and cleaning a grid-based map using different strategies.
 
 ## Features
-- Define a grid map with obstacles and dirt
-- Switch between different cleaning strategies
-- Display the map and cleaning progress in the console
 
-## Project Structure
-- `ICleaningStrategy.cs` — strategy interface
-- `S_PatternStrategy.cs` — row by row cleaning
-- `RandomPathStrategy.cs` — random cleaning
-- `Map.cs` — grid with obstacles and dirt
-- `Robot.cs` — robot implementation
-- `Program.cs` — main entry point
+- **Map**: Represents a grid with dirt, obstacles, and cleaned cells.
+- **Robot**: Moves around the map, cleans dirt, and avoids obstacles.
+- **Cleaning Strategies**:
+  - `S_PatternStrategy`: Cleans the map in an S-shaped pattern row by row.
+  - `RandomPathStrategy`: Cleans the map by moving to random positions.
 
-## How to Run
-1. Open the project in **Visual Studio** or any C# IDE
-2. Build the solution
-3. Run the program  
-   The console will display the map and cleaning progress
+## How It Works
 
-Legend:  
-- `.` = clean cell  
-- `*` = dirt  
-- `#` = obstacle  
+1. The map is initialized with a size of 20x10.
+2. Dirt and obstacles are placed at specific coordinates.
+3. The robot starts with the S-pattern cleaning strategy.
+4. After completion, the robot switches to the random path strategy.
+5. The map is displayed in the console after each move.
 
-## Future Improvements
-- Add more cleaning strategies
-- Save map configuration to file
-- Add battery usage simulation
+### Legends
+
+- `#` = Obstacle
+- `D` = Dirt
+- `.` = Empty
+- `R` = Robot
+- `C` = Cleaned
+
+## Usage
+
+1. Clone the repository.
+2. Open the solution in Visual Studio 2022.
+3. Build and run the project.
+
+## Requirements
+
+- .NET 10
+- C# 14.0
+- Visual Studio 2022
+
