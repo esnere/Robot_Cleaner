@@ -70,5 +70,11 @@ namespace CleanerApplication
             if (IsInside(x, y))
                 grid[y, x] = '#';
         }
+
+        public void AddDirt(int x, int y)
+        {
+            if (IsInside(x, y))
+                grid[y, x] = 'D';
+        }
     }
 }
