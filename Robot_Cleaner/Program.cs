@@ -82,5 +82,8 @@ namespace CleanerApplication
             if (IsInside(x, y) && grid[y, x] != '#')
                 grid[y, x] = 'C';
         }
+
+        public bool HasDirt(int x, int y) => IsInside(x, y) && grid[y, x] == 'D';
+        public bool IsObstacle(int x, int y) => !IsInside(x, y) || grid[y, x] == '#';
     }
 }
