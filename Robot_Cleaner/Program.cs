@@ -107,4 +107,18 @@ namespace CleanerApplication
 
         private bool IsInside(int x, int y) => x >= 0 && x < width && y >= 0 && y < height;
     }
+
+    public class Robot
+    {
+        private int x;
+        private int y;
+        private ICleaningStrategy strategy;
+
+        public Robot(Map map)
+        {
+            x = 0;
+            y = 0;
+            strategy = null;
+        }
+    }
 }
