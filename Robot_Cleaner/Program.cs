@@ -120,5 +120,10 @@ namespace CleanerApplication
             y = 0;
             strategy = null;
         }
+
+        public void SetStrategy(ICleaningStrategy strategy)
+        {
+            this.strategy = strategy;
+        }
     }
 }
