@@ -125,5 +125,12 @@ namespace CleanerApplication
         {
             this.strategy = strategy;
         }
+
+        public void StartCleaning(Map map)
+        {
+            if (strategy == null)
+                throw new InvalidOperationException("No strategy set for Robot.");
+            strategy.Clean(this, map);
+        }
     }
 }
