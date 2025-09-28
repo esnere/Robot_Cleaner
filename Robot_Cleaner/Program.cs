@@ -145,4 +145,33 @@ namespace CleanerApplication
             System.Threading.Thread.Sleep(100);
         }
     }
+
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine("Initialize robot");
+
+            Map map = new Map(20, 10);
+
+            map.AddDirt(5, 3);
+            map.AddDirt(10, 8);
+
+            map.AddObstacle(2, 5);
+            map.AddObstacle(12, 3);
+
+            Robot robot = new Robot(map);
+
+            robot.SetStrategy(new S_PatternStrategy());
+            robot.StartCleaning(map);
+
+            Console.WriteLine("Switching to random cleaning...");
+            Console.ReadKey();
+
+            robot.SetStrategy(new RandomPathStrategy());
+            robot.StartCleaning(map);
+
+            Console.WriteLine("Done.");
+        }
+    }
 }
