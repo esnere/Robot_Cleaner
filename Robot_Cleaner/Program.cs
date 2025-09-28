@@ -76,5 +76,11 @@ namespace CleanerApplication
             if (IsInside(x, y))
                 grid[y, x] = 'D';
         }
+
+        public void CleanCell(int x, int y)
+        {
+            if (IsInside(x, y) && grid[y, x] != '#')
+                grid[y, x] = 'C';
+        }
     }
 }
